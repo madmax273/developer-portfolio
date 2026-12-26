@@ -1,0 +1,219 @@
+.preview-root {
+  --p-paper: #f2efe7;
+  --p-ink: #141414;
+  --p-muted: #6b675e;
+  --p-rule: rgba(20, 20, 20, 0.15);
+  --p-dot: rgba(20, 20, 20, 0.7);
+  --p-accent: #ff5a1f;
+}
+
+.dark .preview-root {
+  --p-paper: #0e0e0c;
+  --p-ink: #f2efe7;
+  --p-muted: #a19d92;
+  --p-rule: rgba(242, 239, 231, 0.16);
+  --p-dot: rgba(242, 239, 231, 0.7);
+}
+
+@keyframes p-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.p-rise {
+  animation: p-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes p-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.p-marquee {
+  animation: p-marquee 40s linear infinite;
+}
+
+.p-marquee:hover {
+  animation-play-state: paused;
+}
+
+@supports (animation-timeline: view()) {
+  @keyframes p-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(56px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .p-reveal {
+    animation: p-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+.p-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.p-glow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.p-orb {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.3;
+  animation: p-drift 26s ease-in-out infinite alternate;
+}
+
+.dark .p-orb {
+  opacity: 0.22;
+}
+
+.p-orb-a {
+  top: -14vmax;
+  left: -10vmax;
+  background: radial-gradient(circle, #ff5a1f 0%, transparent 70%);
+}
+
+.p-orb-b {
+  right: -12vmax;
+  bottom: -18vmax;
+  background: radial-gradient(circle, #ffb13b 0%, transparent 70%);
+  animation-duration: 32s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes p-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(12vmax, 8vmax) scale(1.15);
+  }
+}
+
+.p-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--p-accent);
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes p-grow {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .p-progress {
+    animation: p-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+.p-cursor-on .preview-root,
+.p-cursor-on .preview-root * {
+  cursor: none !important;
+}
+
+.p-cursor-dot,
+.p-cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.p-cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--p-accent);
+}
+
+.p-cursor-ring > i {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--p-accent);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.p-cursor-ring.is-active > i {
+  transform: scale(1.7);
+  background-color: rgba(255, 90, 31, 0.12);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .p-cursor-dot,
+  .p-cursor-ring {
+    display: none;
+  }
+}
+
+.p-dots {
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+}
+
+.p-spot {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(255, 90, 31, 0.1),
+    transparent 70%
+  );
+}
+
+.dark .p-spot {
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(255, 90, 31, 0.14),
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-rise,
+  .p-marquee,
+  .p-reveal,
+  .p-orb {
+    animation: none;
+  }
+}
